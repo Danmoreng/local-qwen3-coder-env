@@ -1,6 +1,6 @@
 # Local Qwen Environment
 
-A streamlined environment for running **Qwen3.8-27B** locally with tuned `llama.cpp` launcher defaults for coding workflows on Windows and Linux. Existing Qwen3-Coder and Qwen3.5 presets remain available through the general model selector.
+Tuned `llama.cpp` launchers for local Qwen coding workflows on Windows and Linux. The **Qwen4-35B-A3B Windows launcher** defaults to **UD-IQ4_NL**, **220K context (225,280 tokens)**, **FP16 KV cache**, and **33 CPU MoE layers**. This configuration was tested on a 16 GB RTX 5080 Laptop GPU. [Qwen4-35B-A3B Windows guide](docs/qwen4-35b-windows.md)
 
 If you only want a focused `llama.cpp` source build/install flow (without Qwen-specific model/agent setup), use the simpler companion repo: [Danmoreng/llama.cpp-installer](https://github.com/Danmoreng/llama.cpp-installer).
 
@@ -87,13 +87,26 @@ curl -LsSf https://hf.co/cli/install.sh | bash
 
 ## Quick Start (Windows)
 
-### 1. Installation
-Run from an elevated PowerShell 7 prompt:
+### Qwen4-35B-A3B
+
+With the shared `llama` CUDA CLI on PATH, run the launcher from PowerShell 7.
+
+```powershell
+.\run_qwen4_35b_optimized.ps1
+```
+
+The launcher uses the shared Hugging Face cache and fetches any missing GGUF files using `hf`. The API listens at `http://127.0.0.1:8080/v1`. [Setup and benchmark results](docs/qwen4-35b-windows.md)
+
+### Source build for the general and Qwen3.8 launchers
+
+Build from an elevated PowerShell 7 prompt.
+
 ```powershell
 ./install_llama_cpp.ps1
 ```
 
-### 2. Execution
+### General and Qwen3.8 launchers
+
 Start the server:
 ```powershell
 ./run_llama_cpp_server.ps1
